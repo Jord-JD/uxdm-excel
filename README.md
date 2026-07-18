@@ -1,7 +1,5 @@
 # :twisted_rightwards_arrows: UXDM Excel
 
-[![Build Status](https://travis-ci.com/Jord-JD/uxdm-excel.svg?branch=master)](https://travis-ci.com/Jord-JD/uxdm-excel)
-
 This package provides Microsoft Excel source and destination objects for the [UXDM data migrator](https://github.com/Jord-JD/uxdm).
 
 ## Installation
@@ -26,6 +24,8 @@ The following example creates a Excel source object, using a `Users.xlsx` file w
 ```php
 $excelSource = new ExcelSource(__DIR__.'/Users.xlsx');
 ```
+
+Calling `$excelSource->getDataRows()` directly returns all spreadsheet columns by default. Pass a field-name array as the second argument to select specific columns.
 
 ### Assigning to migrator
 

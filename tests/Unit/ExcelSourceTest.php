@@ -53,6 +53,13 @@ final class ExcelSourceTest extends TestCase
         $this->assertCount(0, $dataRows);
     }
 
+    public function testGetDataRowsReturnsAllFieldsByDefault()
+    {
+        $dataRows = $this->createSource()->getDataRows();
+
+        $this->assertSame(['id' => 1, 'name' => 'Tim', 'email' => 'tim@example.com'], $dataRows[0]->toArray());
+    }
+
     public function testCountDataRows()
     {
         $source = $this->createSource();

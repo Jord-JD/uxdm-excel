@@ -22,6 +22,10 @@ class ExcelSource implements SourceInterface
 
     public function getDataRows(int $page = 1, array $fieldsToRetrieve = []): array
     {
+        if (!$fieldsToRetrieve) {
+            $fieldsToRetrieve = $this->getFields();
+        }
+
         $startIndex = ($page - 1) * $this->perPage;
         $endIndex = $startIndex + $this->perPage;
 
@@ -54,6 +58,8 @@ class ExcelSource implements SourceInterface
 
     public function getFields(): array
     {
-        return array_keys($this->collection->first());
+        $firstRow = $this->collection->first();
+
+        return is_array($firstRow) ? array_keys($firstRow) : [];
     }
 }
